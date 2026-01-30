@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CrochetedByAfoma</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="site-header">
+  <div class="container header-flex">
+    <div class="logo">
+      <h1>CrochetedByAfoma</h1>
+    </div>
+    <nav class="navbar">
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#order">Order</a></li>
+        <li><a href="#subscribe">Subscribe</a></li>
+      </ul>
+      <button class="hamburger">&#9776;</button>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+
+  <!-- Intro -->
+  <section class="intro-section fade-in">
+    <h2>Welcome to CrochetedByAfoma!</h2>
+    <p>Handcrafted crochet products that bring warmth, elegance, and style!</p>
+  </section>
+
+  <!-- About -->
+  <div id="about" class="about fade-in">
+    <h2>About Us</h2>
+    <p>Every item is carefully handmade using premium yarns. Creativity and coziness combine to craft products you’ll love.</p>
+  </div>
+
+  <!-- Products -->
+  <section id="products" class="features fade-in">
+    <h2>Our Products</h2>
+    <div class="feature-card">
+      <img src="project pics/scrunchie 2.jpg" alt="Scrunchies">
+      <h3>Scrunchies</h3>
+      <p>Soft and stylish for every hairstyle.</p>
+    </div>
+    <div class="feature-card">
+      <img src="project pics/beanie 1.jpg" alt="Beanies">
+      <h3>Beanies</h3>
+      <p>Warm, cozy, and handmade with care.</p>
+    </div>
+    <div class="feature-card">
+      <img src="project pics/hat 1.jpg" alt="Ruffle Hats">
+      <h3>Ruffle Hats</h3>
+      <p>Elegant ruffles for a playful touch.</p>
+    </div>
+    <div class="feature-card">
+      <img src="project pics/pouch 1.jpg" alt="Drawstring Pouch">
+      <h3>Drawstring Pouches</h3>
+      <p>Perfect for organizing your essentials.</p>
+    </div>
+    <div class="feature-card">
+      <img src="project pics/scarf 1.jpg" alt="Scarves">
+      <h3>Scarves</h3>
+      <p>Stylish and cozy for any outfit.</p>
+    </div>
+    <div class="feature-card">
+      <img src="project pics/blanket.jpg" alt="Mini Blankets">
+      <h3>Mini Blankets</h3>
+      <p>Soft pastel blankets for home comfort.</p>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="gallery fade-in">
+    <h2>Gallery</h2>
+    <div class="gallery-grid">
+      <img src="project pics/scrunchie 3.jpg" alt="Handmade Scrunchie">
+      <img src="project pics/beanie 2.jpg" alt="Handmade Beanie">
+      <img src="project pics/hat 1.jpg" alt="Ruffle Hat">
+      <img src="project pics/pouch 2.jpg" alt="Drawstring Pouch">
+      <img src="project pics/scarf 2.jpg" alt="Scarf">
+      <img src="project pics/blanket.jpg" alt="Mini Blanket">
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="testimonials fade-in">
+    <h2>Testimonials</h2>
+    <div class="testimonial-card">
+      <p>"Absolutely love the beanie I ordered! Handmade quality is amazing." - Sarah K.</p>
+    </div>
+    <div class="testimonial-card">
+      <p>"The scrunchies are adorable and very comfortable." - Maria L.</p>
+    </div>
+    <div class="testimonial-card">
+      <p>"The pouch I bought is perfect for keeping my essentials!" - Jenna P.</p>
+    </div>
+  </section>
+
+  <!-- Order Form -->
+  <section id="order" class="order-form fade-in">
+    <h2>Place an Order</h2>
+    <form id="order-form">
+      <input id="order-name" type="text" placeholder="Your Name" required>
+      <input id="order-email" type="email" placeholder="Your Email" required>
+      <select id="order-product" required>
+        <option value="" disabled selected>Select Product</option>
+        <option value="scrunchie">Scrunchie</option>
+        <option value="beanie">Beanie</option>
+        <option value="ruffle-hat">Ruffle Hat</option>
+        <option value="pouch">Drawstring Pouch</option>
+        <option value="scarf">Scarf</option>
+        <option value="mini-blanket">Mini Blanket</option>
+      </select>
+      <input id="order-quantity" type="number" min="1" placeholder="Quantity" required>
+      <textarea id="order-notes" placeholder="Special Notes (optional)"></textarea>
+      <button type="submit" class="btn-primary">Submit Order</button>
+      <p id="order-message" class="form-message"></p>
+    </form>
+  </section>
+
+  <!-- Newsletter -->
+  <section id="subscribe" class="newsletter fade-in">
+    <h2>Subscribe to our Newsletter</h2>
+    <form id="subscribe-form">
+      <input id="subscribe-email" type="email" placeholder="Your Email" required>
+      <button type="submit" class="btn-primary">Subscribe</button>
+      <p id="subscribe-message" class="form-message"></p>
+    </form>
+  </section>
+
+</main>
+
+<!-- Back to Top -->
+<button id="back-to-top">&#8679;</button>
+
+<!-- Footer -->
+<footer class="site-footer fade-in">
+  <p>&copy; 2026 CrochetedByAfoma. All Rights Reserved.</p>
+  <div class="footer-links">
+    <a href="#">YouTube</a>
+    <a href="#">Instagram</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
