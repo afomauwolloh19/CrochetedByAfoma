@@ -1,156 +1,306 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CrochetedByAfoma - Handmade crochet pieces with cozy, boutique energy." />
   <title>CrochetedByAfoma</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-<!-- Navbar -->
-<header class="site-header">
-  <div class="container header-flex">
-    <div class="logo">
-      <h1>CrochetedByAfoma</h1>
+  <header class="site-header" id="site-header">
+    <div class="container header-flex">
+      <div class="logo">
+        <h1>CrochetedByAfoma</h1>
+        <span class="logo-tag">handmade • limited drops</span>
+      </div>
+
+      <nav class="navbar" aria-label="Primary navigation">
+        <ul class="nav-links" id="nav-links" role="list">
+          <li><a class="nav-link" href="#home">Home</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#products">Products</a></li>
+          <li><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li><a class="nav-link" href="#testimonials">Testimonials</a></li>
+          <li><a class="nav-link" href="#order">Order</a></li>
+          <li><a class="nav-link" href="#subscribe">Subscribe</a></li>
+        </ul>
+
+        <button
+          class="hamburger"
+          id="hamburger"
+          type="button"
+          aria-label="Open menu"
+          aria-controls="nav-links"
+          aria-expanded="false"
+        >
+          &#9776;
+        </button>
+      </nav>
     </div>
-    <nav class="navbar">
-      <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#products">Products</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#testimonials">Testimonials</a></li>
-        <li><a href="#order">Order</a></li>
-        <li><a href="#subscribe">Subscribe</a></li>
-      </ul>
-      <button class="hamburger">&#9776;</button>
-    </nav>
-  </div>
-</header>
+  </header>
 
-<main id="home">
+  <main id="main-content">
 
-  <!-- Intro -->
-  <section class="intro-section fade-in">
-    <h2>Welcome to CrochetedByAfoma!</h2>
-    <p>Handcrafted crochet products that bring warmth, elegance, and style!</p>
-  </section>
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="pill">✨ Cozy boutique energy</p>
+          <h2 class="hero-title">Crochet pieces that pop — without trying too hard.</h2>
+          <p class="hero-subtitle">
+            Handmade scrunchies, beanies, ruffle hats, pouches, scarves, and mini blankets.
+            Clean finishes. Soft yarn. The kind of stuff people ask “where’d you get that?”
+          </p>
 
-  <!-- About -->
-  <div id="about" class="about fade-in">
-    <h2>About Us</h2>
-    <p>Every item is carefully handmade using premium yarns. Creativity and coziness combine to craft products you’ll love.</p>
-  </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#order">Place an Order</a>
+            <a class="btn btn-ghost" href="#products">See Products</a>
+          </div>
 
-  <!-- Products -->
-  <section id="products" class="features fade-in">
-    <h2>Our Products</h2>
-    <div class="feature-card">
-      <img src="project pics/scrunchie 2.jpg" alt="Scrunchies">
-      <h3>Scrunchies</h3>
-      <p>Soft and stylish for every hairstyle.</p>
+          <div class="stat-row">
+            <div class="stat">
+              <span class="stat-num">100%</span>
+              <span class="stat-label">handmade</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">Soft</span>
+              <span class="stat-label">premium yarn</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">Cute</span>
+              <span class="stat-label">everyday style</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="glow-orb orb-a"></div>
+          <div class="glow-orb orb-b"></div>
+
+          <div class="hero-card floating">
+            <div class="hero-card-top">
+              <span class="chip">New drop</span>
+              <span class="chip chip-alt">Limited</span>
+            </div>
+            <h3 class="hero-card-title">“Midnight Bloom” set</h3>
+            <p class="hero-card-text">Scrunchie + pouch combo with cozy, dark tones.</p>
+            <div class="hero-card-bar">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="mini-card mini-a floating">
+            <p>🧵 clean stitches</p>
+          </div>
+          <div class="mini-card mini-b floating">
+            <p>🎁 gift-ready</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-wave" aria-hidden="true"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>About</h2>
+          <p>
+            Every item is made by hand with patience, premium yarn, and a real focus on details.
+            It’s cozy, durable, and looks polished — not DIY messy.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card reveal">
+            <h3>Quality you can feel</h3>
+            <p>Soft yarn, clean edges, and pieces that hold up.</p>
+          </div>
+          <div class="about-card reveal">
+            <h3>Made in small batches</h3>
+            <p>Limited drops so everything stays special.</p>
+          </div>
+          <div class="about-card reveal">
+            <h3>Style that’s wearable</h3>
+            <p>Simple, cute, and easy to match with outfits.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Products</h2>
+          <p>Pick your vibe — cozy essentials, statement hats, or cute everyday accessories.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <img src="project pics/scrunchie 2.jpg" alt="Crochet scrunchies" loading="lazy" />
+            <h3>Scrunchies</h3>
+            <p>Soft, comfy, and easy to style.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <img src="project pics/beanie 1.jpg" alt="Crochet beanie" loading="lazy" />
+            <h3>Beanies</h3>
+            <p>Warm, clean, and made with care.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <img src="project pics/hat 1.jpg" alt="Crochet ruffle hat" loading="lazy" />
+            <h3>Ruffle Hats</h3>
+            <p>Statement look, still wearable.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <img src="project pics/pouch 1.jpg" alt="Crochet drawstring pouch" loading="lazy" />
+            <h3>Drawstring Pouches</h3>
+            <p>For cords, gloss, keys — whatever.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <img src="project pics/scarf 1.jpg" alt="Crochet scarf" loading="lazy" />
+            <h3>Scarves</h3>
+            <p>Layer up without losing style.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <img src="project pics/blanket.jpg" alt="Mini crochet blanket" loading="lazy" />
+            <h3>Mini Blankets</h3>
+            <p>Soft home energy in pastel tones.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Gallery</h2>
+          <p>Real pieces, real texture, real cozy.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <img class="reveal" src="project pics/scrunchie 3.jpg" alt="Handmade crochet scrunchie" loading="lazy" />
+          <img class="reveal" src="project pics/beanie 2.jpg" alt="Handmade crochet beanie" loading="lazy" />
+          <img class="reveal" src="project pics/hat 1.jpg" alt="Handmade crochet ruffle hat" loading="lazy" />
+          <img class="reveal" src="project pics/pouch 2.jpg" alt="Handmade crochet drawstring pouch" loading="lazy" />
+          <img class="reveal" src="project pics/scarf 2.jpg" alt="Handmade crochet scarf" loading="lazy" />
+          <img class="reveal" src="project pics/blanket.jpg" alt="Handmade mini crochet blanket" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Testimonials</h2>
+          <p>People don’t just like it — they come back for more.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card reveal">
+            <p>"The beanie looks expensive and it’s so soft. I’m obsessed." — Sarah K.</p>
+          </div>
+          <div class="testimonial-card reveal">
+            <p>"Scrunchies don’t pull my hair and they’re actually cute." — Maria L.</p>
+          </div>
+          <div class="testimonial-card reveal">
+            <p>"Perfect pouch for my everyday essentials. Love it." — Jenna P.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER -->
+    <section id="order" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Place an Order</h2>
+          <p>Tell us what you want — we’ll confirm details by email.</p>
+        </div>
+
+        <form id="order-form" class="card-form reveal" novalidate>
+          <div class="form-row">
+            <label class="sr-only" for="order-name">Your Name</label>
+            <input id="order-name" name="name" type="text" placeholder="Your Name" autocomplete="name" required />
+          </div>
+
+          <div class="form-row">
+            <label class="sr-only" for="order-email">Your Email</label>
+            <input id="order-email" name="email" type="email" placeholder="Your Email" autocomplete="email" required />
+          </div>
+
+          <div class="form-row">
+            <label class="sr-only" for="order-product">Select Product</label>
+            <select id="order-product" name="product" required>
+              <option value="" disabled selected>Select Product</option>
+              <option value="scrunchie">Scrunchie</option>
+              <option value="beanie">Beanie</option>
+              <option value="ruffle-hat">Ruffle Hat</option>
+              <option value="pouch">Drawstring Pouch</option>
+              <option value="scarf">Scarf</option>
+              <option value="mini-blanket">Mini Blanket</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label class="sr-only" for="order-quantity">Quantity</label>
+            <input id="order-quantity" name="quantity" type="number" min="1" placeholder="Quantity" required />
+          </div>
+
+          <div class="form-row">
+            <label class="sr-only" for="order-notes">Special Notes</label>
+            <textarea id="order-notes" name="notes" placeholder="Special Notes (optional)"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Submit Order</button>
+          <p id="order-message" class="form-message" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- SUBSCRIBE -->
+    <section id="subscribe" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Subscribe</h2>
+          <p>Get notified when new drops go live.</p>
+        </div>
+
+        <form id="subscribe-form" class="card-form reveal" novalidate>
+          <label class="sr-only" for="subscribe-email">Your Email</label>
+          <input id="subscribe-email" name="email" type="email" placeholder="Your Email" autocomplete="email" required />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+          <p id="subscribe-message" class="form-message" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <button id="back-to-top" type="button" aria-label="Back to top">&#8679;</button>
+
+  <footer class="site-footer">
+    <div class="container reveal">
+      <p>&copy; 2026 CrochetedByAfoma. All Rights Reserved.</p>
+      <div class="footer-links">
+        <a href="#" rel="noopener">YouTube</a>
+        <a href="#" rel="noopener">Instagram</a>
+      </div>
     </div>
-    <div class="feature-card">
-      <img src="project pics/beanie 1.jpg" alt="Beanies">
-      <h3>Beanies</h3>
-      <p>Warm, cozy, and handmade with care.</p>
-    </div>
-    <div class="feature-card">
-      <img src="project pics/hat 1.jpg" alt="Ruffle Hats">
-      <h3>Ruffle Hats</h3>
-      <p>Elegant ruffles for a playful touch.</p>
-    </div>
-    <div class="feature-card">
-      <img src="project pics/pouch 1.jpg" alt="Drawstring Pouch">
-      <h3>Drawstring Pouches</h3>
-      <p>Perfect for organizing your essentials.</p>
-    </div>
-    <div class="feature-card">
-      <img src="project pics/scarf 1.jpg" alt="Scarves">
-      <h3>Scarves</h3>
-      <p>Stylish and cozy for any outfit.</p>
-    </div>
-    <div class="feature-card">
-      <img src="project pics/blanket.jpg" alt="Mini Blankets">
-      <h3>Mini Blankets</h3>
-      <p>Soft pastel blankets for home comfort.</p>
-    </div>
-  </section>
+  </footer>
 
-  <!-- Gallery -->
-  <section id="gallery" class="gallery fade-in">
-    <h2>Gallery</h2>
-    <div class="gallery-grid">
-      <img src="project pics/scrunchie 3.jpg" alt="Handmade Scrunchie">
-      <img src="project pics/beanie 2.jpg" alt="Handmade Beanie">
-      <img src="project pics/hat 1.jpg" alt="Ruffle Hat">
-      <img src="project pics/pouch 2.jpg" alt="Drawstring Pouch">
-      <img src="project pics/scarf 2.jpg" alt="Scarf">
-      <img src="project pics/blanket.jpg" alt="Mini Blanket">
-    </div>
-  </section>
-
-  <!-- Testimonials -->
-  <section id="testimonials" class="testimonials fade-in">
-    <h2>Testimonials</h2>
-    <div class="testimonial-card">
-      <p>"Absolutely love the beanie I ordered! Handmade quality is amazing." - Sarah K.</p>
-    </div>
-    <div class="testimonial-card">
-      <p>"The scrunchies are adorable and very comfortable." - Maria L.</p>
-    </div>
-    <div class="testimonial-card">
-      <p>"The pouch I bought is perfect for keeping my essentials!" - Jenna P.</p>
-    </div>
-  </section>
-
-  <!-- Order Form -->
-  <section id="order" class="order-form fade-in">
-    <h2>Place an Order</h2>
-    <form id="order-form">
-      <input id="order-name" type="text" placeholder="Your Name" required>
-      <input id="order-email" type="email" placeholder="Your Email" required>
-      <select id="order-product" required>
-        <option value="" disabled selected>Select Product</option>
-        <option value="scrunchie">Scrunchie</option>
-        <option value="beanie">Beanie</option>
-        <option value="ruffle-hat">Ruffle Hat</option>
-        <option value="pouch">Drawstring Pouch</option>
-        <option value="scarf">Scarf</option>
-        <option value="mini-blanket">Mini Blanket</option>
-      </select>
-      <input id="order-quantity" type="number" min="1" placeholder="Quantity" required>
-      <textarea id="order-notes" placeholder="Special Notes (optional)"></textarea>
-      <button type="submit" class="btn-primary">Submit Order</button>
-      <p id="order-message" class="form-message"></p>
-    </form>
-  </section>
-
-  <!-- Newsletter -->
-  <section id="subscribe" class="newsletter fade-in">
-    <h2>Subscribe to our Newsletter</h2>
-    <form id="subscribe-form">
-      <input id="subscribe-email" type="email" placeholder="Your Email" required>
-      <button type="submit" class="btn-primary">Subscribe</button>
-      <p id="subscribe-message" class="form-message"></p>
-    </form>
-  </section>
-
-</main>
-
-<!-- Back to Top -->
-<button id="back-to-top">&#8679;</button>
-
-<!-- Footer -->
-<footer class="site-footer fade-in">
-  <p>&copy; 2026 CrochetedByAfoma. All Rights Reserved.</p>
-  <div class="footer-links">
-    <a href="#">YouTube</a>
-    <a href="#">Instagram</a>
-  </div>
-</footer>
-
-<script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

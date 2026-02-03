@@ -1,64 +1,147 @@
-// Hamburger Menu Toggle
-const hamburger = document.querySelector('.hamburger');
-const navLinks = document.querySelector('.nav-links');
+(() => {
+  "use strict";
 
-hamburger.addEventListener('click', () => {
-  navLinks.classList.toggle('active');
-});
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
-// Smooth Fade-In on Scroll
-const faders = document.querySelectorAll('.fade-in');
+  const prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const appearOptions = {
-  threshold: 0.3,
-  rootMargin: "0px 0px -50px 0px"
-};
+  /* ===== Header: more opaque on scroll ===== */
+  const header = $("#site-header") || $(".site-header");
+  const updateHeader = () => {
+    if (!header) return;
+    header.classList.toggle("scrolled", window.scrollY > 25);
+  };
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  updateHeader();
 
-const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll){
-  entries.forEach(entry => {
-    if(!entry.isIntersecting) return;
-    entry.target.classList.add('visible');
-    appearOnScroll.unobserve(entry.target);
-  });
-}, appearOptions);
+  /* ===== Mobile Nav ===== */
+  const hamburger = $("#hamburger") || $(".hamburger");
+  const navLinks = $("#nav-links") || $(".nav-links");
 
-faders.forEach(fader => {
-  appearOnScroll.observe(fader);
-});
+  const setMenuOpen = (open) => {
+    if (!navLinks) return;
+    navLinks.classList.toggle("active", open);
 
-// Back to Top Button
-const backToTop = document.getElementById('back-to-top');
+    if (hamburger) {
+      hamburger.setAttribute("aria-expanded", String(open));
+      hamburger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+  };
 
-window.addEventListener('scroll', () => {
-  if(window.scrollY > 500){
-    backToTop.style.display = 'block';
-  } else {
-    backToTop.style.display = 'none';
+  const isMenuOpen = () => !!navLinks && navLinks.classList.contains("active");
+
+  if (hamburger && navLinks) {
+    hamburger.addEventListener("click", () => setMenuOpen(!isMenuOpen()));
+
+    // Close on nav click
+    navLinks.addEventListener("click", (e) => {
+      if (e.target.closest("a")) setMenuOpen(false);
+    });
+
+    // Close on Escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isMenuOpen()) setMenuOpen(false);
+    });
+
+    // Close when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!isMenuOpen()) return;
+      const clickedInsideNav = navLinks.contains(e.target);
+      const clickedHamburger = hamburger.contains(e.target);
+      if (!clickedInsideNav && !clickedHamburger) setMenuOpen(false);
+    });
   }
-});
 
-backToTop.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
+  /* ===== Reveal on scroll (pop-in) ===== */
+  const revealEls = $$(".reveal");
+  const reveal = (el) => el.classList.add("visible");
 
-// Order Form Submission (Placeholder)
-const orderForm = document.getElementById('order-form');
-const orderMessage = document.getElementById('order-message');
+  if (revealEls.length) {
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            reveal(entry.target);
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.16, rootMargin: "0px 0px -60px 0px" }
+      );
 
-orderForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  orderMessage.textContent = `Thank you, ${orderForm['order-name'].value}! Your order for ${orderForm['order-product'].value} has been received.`;
-  orderForm.reset();
-});
+      revealEls.forEach((el) => obs.observe(el));
+    } else {
+      revealEls.forEach(reveal);
+    }
+  }
 
-// Newsletter Subscription Form (Placeholder)
-const subscribeForm = document.getElementById('subscribe-form');
-const subscribeMessage = document.getElementById('subscribe-message');
+  /* ===== Back to top ===== */
+  const backToTop = $("#back-to-top");
+  const toggleBackToTop = () => {
+    if (!backToTop) return;
+    backToTop.style.display = window.scrollY > 520 ? "block" : "none";
+  };
 
-subscribeForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  subscribeMessage.textContent = `Thank you! ${subscribeForm['subscribe-email'].value} has been added to our newsletter.`;
-  subscribeForm.reset();
-});
+  if (backToTop) {
+    window.addEventListener("scroll", toggleBackToTop, { passive: true });
+    toggleBackToTop();
 
- 
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
+    });
+  }
+
+  /* ===== Forms (clean client-side UX) ===== */
+  const orderForm = $("#order-form");
+  const orderMsg = $("#order-message");
+
+  const subForm = $("#subscribe-form");
+  const subMsg = $("#subscribe-message");
+
+  const setMsg = (el, msg) => { if (el) el.textContent = msg; };
+
+  const isValidEmail = (email) =>
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email).trim());
+
+  if (orderForm) {
+    orderForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = orderForm.elements.name?.value?.trim();
+      const email = orderForm.elements.email?.value?.trim();
+      const product = orderForm.elements.product?.value;
+      const quantity = Number(orderForm.elements.quantity?.value);
+
+      if (!name) return setMsg(orderMsg, "Please enter your name.");
+      if (!email || !isValidEmail(email)) return setMsg(orderMsg, "Please enter a valid email.");
+      if (!product) return setMsg(orderMsg, "Please select a product.");
+      if (!Number.isFinite(quantity) || quantity < 1) return setMsg(orderMsg, "Quantity must be 1 or more.");
+
+      const pretty = product
+        .split("-")
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(" ");
+
+      setMsg(orderMsg, `Thanks, ${name}! Your order for ${quantity} ${pretty}${quantity > 1 ? "s" : ""} is in.`);
+      orderForm.reset();
+    });
+  }
+
+  if (subForm) {
+    subForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const email = subForm.elements.email?.value?.trim();
+      if (!email || !isValidEmail(email)) return setMsg(subMsg, "Please enter a valid email.");
+
+      setMsg(subMsg, `You’re subscribed! (${email})`);
+      subForm.reset();
+    });
+  }
+})();
